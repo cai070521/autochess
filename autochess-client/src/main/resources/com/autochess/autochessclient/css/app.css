@@ -1,22 +1,10 @@
-.root {
-    -fx-font-family: "System";
-    -fx-font-size: 14px;
-    -fx-background-color: #f5f6f8;
-}
+.root { -fx-font-family: "System"; -fx-font-size: 14px; -fx-background-color: #f5f6f8; }
 
-.page-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-}
-
-.sub-title {
-    -fx-font-size: 14px;
-    -fx-text-fill: #555555;
-}
-
-.error-label {
-    -fx-text-fill: #c0392b;
-}
+.page-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.sub-title { -fx-font-size: 13px; -fx-text-fill: #555555; }
+.player-name { -fx-font-weight: bold; }
+.asset-key { -fx-text-fill: #888888; -fx-font-size: 12px; }
+.asset-value { -fx-font-weight: bold; -fx-text-fill: #1f6feb; }
 
 .asset-bar {
     -fx-padding: 10 12 10 12;
@@ -24,13 +12,35 @@
     -fx-border-color: #dddddd;
     -fx-border-width: 0 0 1 0;
 }
-
-.placeholder-box {
-    -fx-padding: 20;
+.error-banner {
+    -fx-padding: 8 12 8 12;
+    -fx-background-color: #fdecea;
+    -fx-border-color: #f5c6cb;
+    -fx-border-width: 0 0 1 0;
 }
+.error-label { -fx-text-fill: #c0392b; }
 
-.button {
-    -fx-cursor: hand;
-    -fx-padding: 8 16 8 16;
-    -fx-min-width: 120;
+.empty-label { -fx-text-fill: #888888; -fx-text-alignment: center; }
+.hint-label { -fx-text-fill: #888888; -fx-font-size: 12px; }
+.section-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10 0 0 0; }
+.page-padding { -fx-padding: 14; }
+.overlay { -fx-background-color: rgba(245, 246, 248, 0.78); }
+
+.list-frame { -fx-min-height: 180; }
+.list-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #e3e6ea;
+    -fx-border-radius: 8;
 }
+.list-cell { -fx-background-color: transparent; -fx-padding: 2 8 2 8; }
+.list-cell:filled:hover { -fx-background-color: #eef2f7; }
+.hero-card { -fx-padding: 4 2 4 2; }
+.hero-name { -fx-font-size: 15px; -fx-font-weight: bold; }
+.hero-meta { -fx-font-size: 12px; -fx-text-fill: #666666; }
+.hero-skill { -fx-font-size: 12px; -fx-text-fill: #333333; }
+
+.scroll-clean { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-clean > .viewport { -fx-background-color: transparent; }
+
+.button { -fx-cursor: hand; -fx-padding: 8 14 8 14; -fx-min-width: 110; }

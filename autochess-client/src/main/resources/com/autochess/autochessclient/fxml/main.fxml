@@ -9,36 +9,71 @@
             prefWidth="540" prefHeight="960">
 
     <top>
-        <HBox styleClass="asset-bar" spacing="24" alignment="CENTER_LEFT">
-            <Label fx:id="playerNameLabel"/>
-            <Label text="金币："/>
-            <Label fx:id="goldLabel"/>
-            <Label text="等级："/>
-            <Label fx:id="levelLabel"/>
-            <Label text="宝石："/>
-            <Label fx:id="gemsLabel"/>
-        </HBox>
+        <VBox>
+            <HBox styleClass="asset-bar" spacing="8" alignment="CENTER_LEFT">
+                <Label fx:id="playerNameLabel" styleClass="player-name"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="金币" styleClass="asset-key"/>
+                <Label fx:id="goldLabel" styleClass="asset-value"/>
+                <Label text="等级" styleClass="asset-key"/>
+                <Label fx:id="levelLabel" styleClass="asset-value"/>
+                <Label text="宝石" styleClass="asset-key"/>
+                <Label fx:id="gemsLabel" styleClass="asset-value"/>
+            </HBox>
+
+            <HBox fx:id="errorBanner" styleClass="error-banner" spacing="8" alignment="CENTER_LEFT"
+                  visible="false" managed="false">
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button fx:id="reloginButton" text="重新登录" onAction="#onRelogin"
+                        visible="false" managed="false"/>
+            </HBox>
+        </VBox>
     </top>
 
     <center>
-        <VBox alignment="CENTER" spacing="16" styleClass="placeholder-box">
-            <Label text="主界面（D1 骨架）" styleClass="page-title"/>
-            <Label text="选择要进入的功能占位页" styleClass="sub-title"/>
+        <StackPane>
+            <VBox spacing="10" styleClass="page-padding">
+                <Label text="主界面" styleClass="page-title"/>
+                <Label fx:id="heroCountLabel" styleClass="sub-title"/>
 
-            <TilePane prefColumns="2" hgap="12" vgap="12" alignment="CENTER">
-                <Button text="选池" onAction="#goPool"/>
-                <Button text="商店/准备" onAction="#goShop"/>
-                <Button text="战斗" onAction="#goBattle"/>
-                <Button text="结算" onAction="#goResult"/>
-                <Button text="局外" onAction="#goMeta"/>
-                <Button text="PVE" onAction="#goPve"/>
-                <Button text="PVP" onAction="#goPvp"/>
-                <Button text="排行榜" onAction="#goLeaderboard"/>
-                <Button text="设置" onAction="#goSettings"/>
-            </TilePane>
+                <!-- 英雄列表和空态叠在一起：空态出现时不会把下面的按钮挤走 -->
+                <StackPane VBox.vgrow="ALWAYS" styleClass="list-frame">
+                    <ListView fx:id="heroListView"/>
+                    <Label fx:id="emptyLabel" styleClass="empty-label"
+                           text="暂无英雄数据（空态）&#10;点下方“刷新”重试"
+                           visible="false" managed="false"/>
+                </StackPane>
 
-            <Button text="退出到登录" onAction="#logout"/>
-        </VBox>
+                <TilePane prefColumns="2" hgap="10" vgap="10">
+                    <Button text="选池" onAction="#goPool"/>
+                    <Button text="商店/准备" onAction="#goShop"/>
+                    <Button text="战斗" onAction="#goBattle"/>
+                    <Button text="结算" onAction="#goResult"/>
+                    <Button text="局外" onAction="#goMeta"/>
+                    <Button text="PVE" onAction="#goPve"/>
+                    <Button text="PVP" onAction="#goPvp"/>
+                    <Button text="排行榜" onAction="#goLeaderboard"/>
+                    <Button text="设置" onAction="#goSettings"/>
+                </TilePane>
+
+                <!-- FlowPane：窗口变窄时按钮自动换行 -->
+                <FlowPane hgap="8" vgap="8">
+                    <Button text="刷新" onAction="#onRefresh"/>
+                    <Button text="+50 金币" onAction="#onMockGold"/>
+                    <Button text="升 1 级" onAction="#onMockLevel"/>
+                    <Button text="退出登录" onAction="#onLogout"/>
+                </FlowPane>
+            </VBox>
+
+            <!-- Loading 遮罩 -->
+            <VBox fx:id="loadingBox" alignment="CENTER" spacing="8" styleClass="overlay"
+                  maxWidth="Infinity" maxHeight="Infinity"
+                  visible="false" managed="false">
+                <ProgressIndicator maxWidth="44" maxHeight="44"/>
+                <Label text="加载中…"/>
+            </VBox>
+        </StackPane>
     </center>
 
 </BorderPane>

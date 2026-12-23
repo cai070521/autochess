@@ -5,21 +5,38 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.autochess.autochessclient.ui.PlaceholderController"
+            fx:controller="com.autochess.autochessclient.ui.SettingsController"
             prefWidth="540" prefHeight="960">
 
-    <center>
-        <VBox alignment="CENTER" spacing="16" styleClass="placeholder-box">
-            <Label text="设置"
-                   styleClass="page-title"/>
-            <Label text="D1 仅做路由占位，不实现业务"
-                   styleClass="sub-title"/>
+    <top>
+        <HBox styleClass="asset-bar" spacing="8" alignment="CENTER_LEFT">
+            <Label text="设置" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="返回主界面" onAction="#backToMain"/>
+        </HBox>
+    </top>
 
-            <HBox spacing="12" alignment="CENTER">
-                <Button text="返回主界面" onAction="#backToMain"/>
-                <Button text="返回登录" onAction="#backToLogin"/>
-            </HBox>
-        </VBox>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-clean">
+            <VBox spacing="8" styleClass="page-padding">
+                <Label text="常规" styleClass="section-title"/>
+                <CheckBox fx:id="soundCheck" text="界面音效"/>
+
+                <Label text="调试模拟（仅 Mock，D2 演示用）" styleClass="section-title"/>
+                <CheckBox fx:id="offlineCheck" text="模拟断网 → NETWORK 提示"/>
+                <CheckBox fx:id="timeoutCheck" text="模拟超时 → TIMEOUT 提示"/>
+                <CheckBox fx:id="tokenExpiredCheck" text="模拟 Token 失效 → 资产接口 401"/>
+                <CheckBox fx:id="emptyHeroesCheck" text="模拟英雄列表为空 → 空态"/>
+                <Label styleClass="hint-label" wrapText="true"
+                       text="改完点“返回主界面”，主界面会重新拉取资产与英雄列表。"/>
+
+                <Label text="账号与版本" styleClass="section-title"/>
+                <Label fx:id="playerLabel" styleClass="sub-title" wrapText="true"/>
+                <Label fx:id="versionLabel" styleClass="sub-title" wrapText="true"/>
+
+                <Button text="退出登录" onAction="#onLogout"/>
+            </VBox>
+        </ScrollPane>
     </center>
 
 </BorderPane>

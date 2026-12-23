@@ -9,24 +9,24 @@
             prefWidth="540" prefHeight="960">
 
     <center>
-        <VBox alignment="CENTER" spacing="16">
-            <Label text="自走棋移动端 MVP" styleClass="page-title"/>
-            <Label text="D1 登录占位页（Mock 登录）" styleClass="sub-title"/>
+        <VBox alignment="CENTER" spacing="14" styleClass="page-padding">
+            <Label text="自走棋 MVP" styleClass="page-title"/>
+            <Label text="D2 登录（Mock 认证）" styleClass="sub-title"/>
 
-            <TextField fx:id="usernameField"
-                       promptText="账号"
-                       maxWidth="260"/>
+            <TextField fx:id="usernameField" promptText="账号（player1）" maxWidth="320"/>
+            <PasswordField fx:id="passwordField" promptText="密码（123456）" maxWidth="320"/>
 
-            <PasswordField fx:id="passwordField"
-                           promptText="密码"
-                           maxWidth="260"/>
+            <Button fx:id="loginButton" text="登录" onAction="#onLogin"
+                    defaultButton="true" maxWidth="320"/>
 
-            <Button text="登录"
-                    onAction="#onLogin"
-                    defaultButton="true"/>
+            <ProgressIndicator fx:id="loginSpinner" maxWidth="28" maxHeight="28"
+                               visible="false" managed="false"/>
 
-            <Label fx:id="errorLabel"
-                   styleClass="error-label"/>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+                   maxWidth="320" visible="false" managed="false"/>
+
+            <Label styleClass="hint-label" wrapText="true" maxWidth="320"
+                   text="演示：player1 / 123456 登录成功；账号 offline 模拟断网；账号 slow 模拟超时。"/>
         </VBox>
     </center>
 
