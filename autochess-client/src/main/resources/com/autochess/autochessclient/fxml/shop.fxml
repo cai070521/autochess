@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.autochess.autochessclient.ui.PlaceholderController"
+            prefWidth="540" prefHeight="960">
+
+    <center>
+        <VBox alignment="CENTER" spacing="16" styleClass="placeholder-box">
+            <Label text="商店"
+                   styleClass="page-title"/>
+            <Label text="D1 仅做路由占位，不实现业务"
+                   styleClass="sub-title"/>
+
+            <HBox spacing="12" alignment="CENTER">
+                <Button text="返回主界面" onAction="#backToMain"/>
+                <Button text="返回登录" onAction="#backToLogin"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

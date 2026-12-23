@@ -1,0 +1,36 @@
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-background-color: #f5f6f8;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.sub-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555555;
+}
+
+.error-label {
+    -fx-text-fill: #c0392b;
+}
+
+.asset-bar {
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dddddd;
+    -fx-border-width: 0 0 1 0;
+}
+
+.placeholder-box {
+    -fx-padding: 20;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+    -fx-min-width: 120;
+}

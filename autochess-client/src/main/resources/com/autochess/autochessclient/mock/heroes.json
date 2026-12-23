@@ -1,0 +1,576 @@
+{
+  "configVersion": "0.0.3",
+  "schemaVersion": "0.0.3",
+  "sourceDocs": [
+    "战力数值 (2).md",
+    "角色加技能.pdf"
+  ],
+  "themeNote": "3主题×4英雄；第三主题文档未命名，Mock暂用“西方”，D1评审与B统一枚举。",
+  "heroClassNote": "按《角色加技能.pdf》修正：甘宁=射手，夏侯渊=刺客，白骨精=刺客，罗兰=坦克。",
+  "baseStatsNote": "《战力数值》仅给职业平均值，个体微调未定；baseStats1Star为职业锚点，个体微调[待B配置定稿]。",
+  "powerFormula": "战力 = 生命×0.2 + 攻击×1.0 + 防御×1.5 + 技能价值",
+  "skillValueFormula": "技能价值 = 基准分 × 星级系数 × 品质系数",
+  "starAttributeMultipliers": {
+    "1": 1.0,
+    "2": 1.5,
+    "3": 2.25,
+    "4": 3.825
+  },
+  "starSkillMultipliers": {
+    "1": 1.0,
+    "2": 1.3,
+    "3": 1.6,
+    "4": 2.0
+  },
+  "qualityMultipliers": {
+    "普通": 1.0,
+    "稀有": 1.15,
+    "史诗": 1.3,
+    "mvpDefault": 1.0,
+    "note": "若不做品质系统，全部按1.0"
+  },
+  "outOfMatchLevel": {
+    "min": 1,
+    "max": 5,
+    "perLevelBonus": 0.05,
+    "maxBonus": 0.20,
+    "formula": "1★基础值 × (1 + 0.05 × (等级-1))"
+  },
+  "finalAttributeFormula": "最终属性 = 1★基础值 × 局外等级倍率 × 局内星级倍率",
+  "skillScalingRule": "伤害/治疗/护盾/持续伤害/属性型被动按星级系数放大；减益比例、控制时长、触发次数、召唤物比例、机制型被动固定不放大。",
+  "heroes": [
+    {
+      "heroId": "HS-01",
+      "name": "马超",
+      "theme": "三国",
+      "heroClass": "战士",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 760,
+        "attack": 45,
+        "defense": 34
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-01-A",
+      "activeSkill": "血噬突袭",
+      "passiveSkillId": "HS-01-P",
+      "passiveSkill": "嗜血",
+      "skillSummary": "瞬移最低血敌方，1.5×攻击物理伤害+撕咬每秒0.25×持续4秒；目标受治疗-30%；撕咬不可叠加、减疗对Boss无效。",
+      "activeSkillDetail": {
+        "name": "血噬突袭",
+        "damageType": "物理",
+        "description": "瞬移至生命最低敌方，造成1.5×攻击物理伤害，并施加“撕咬”：每秒0.25×攻击持续4秒；目标受治疗-30%；撕咬不可叠加、减疗对Boss无效。",
+        "starGrowth": [
+          {"star": 1, "directDamageMultiplier": 1.5, "bitePerSecondMultiplier": 0.25, "healingReduction": 0.30},
+          {"star": 2, "directDamageMultiplier": 1.95, "bitePerSecondMultiplier": 0.325, "healingReduction": 0.30},
+          {"star": 3, "directDamageMultiplier": 2.4, "bitePerSecondMultiplier": 0.40, "healingReduction": 0.30},
+          {"star": 4, "directDamageMultiplier": 3.0, "bitePerSecondMultiplier": 0.50, "healingReduction": 0.30}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "嗜血",
+        "description": "击杀回复8%最大生命（每回合1次）；生命低于50%时攻击+10%常驻。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "killHealMaxHpPercent": 0.08,
+          "killHealPerRoundLimit": 1,
+          "lowHpThreshold": 0.5,
+          "lowHpAttackBonus": 0.10
+        }
+      }
+    },
+    {
+      "heroId": "HS-02",
+      "name": "许褚",
+      "theme": "三国",
+      "heroClass": "坦克",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 950,
+        "attack": 30,
+        "defense": 46
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-02-A",
+      "activeSkill": "裸衣护阵",
+      "passiveSkillId": "HS-02-P",
+      "passiveSkill": "虎卫",
+      "skillSummary": "获得1.8×攻击护盾4秒；替周围2格友方英雄承担50%伤害（不含小兵/召唤物），按许褚防御减伤；对Boss单体/AOE生效。",
+      "activeSkillDetail": {
+        "name": "裸衣护阵",
+        "description": "获得护盾=1.8×攻击，持续4秒；4秒内替周围2格友方英雄承担50%所受伤害（不含小兵/召唤物）；替承担部分按许褚防御减伤；许褚可被替死；对Boss单体/AOE生效。",
+        "starGrowth": [
+          {"star": 1, "shieldMultiplier": 1.8, "damageRedirectPercent": 0.50},
+          {"star": 2, "shieldMultiplier": 2.34, "damageRedirectPercent": 0.50},
+          {"star": 3, "shieldMultiplier": 2.88, "damageRedirectPercent": 0.50},
+          {"star": 4, "shieldMultiplier": 3.6, "damageRedirectPercent": 0.50}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "虎卫",
+        "description": "许褚每次替队友承担伤害时，获得护盾=替承担伤害的20%，持续3秒；每回合最多触发2次。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "shieldPercentOfRedirectedDamage": 0.20,
+          "shieldDurationSeconds": 3,
+          "triggerLimitPerRound": 2
+        }
+      }
+    },
+    {
+      "heroId": "HS-03",
+      "name": "甘宁",
+      "theme": "三国",
+      "heroClass": "射手",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 570,
+        "attack": 58,
+        "defense": 22
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-03-A",
+      "activeSkill": "百骑劫营",
+      "passiveSkillId": "HS-03-P",
+      "passiveSkill": "锦帆",
+      "skillSummary": "敌方全体各0.6×攻击；每个目标独立50%击退/50%牵引1格；有牵引则对最近被牵引目标追加1.5×攻击；防御-10%持续3秒；对Boss位移无效，结算0.6×+1.5×+破防。",
+      "activeSkillDetail": {
+        "name": "百骑劫营",
+        "damageType": "物理",
+        "description": "对敌方全体（英雄+小兵）各0.6×攻击物理伤害；每个目标独立50%击退1格/50%牵引1格（可穿单位、边缘停）；有目标被牵引时，对被牵引目标中最近1个追加1.5×攻击；若本次无目标被牵引，则不触发追加；并防御-10%持续3秒；对Boss位移无效，结算0.6×+1.5×+破防。",
+        "starGrowth": [
+          {"star": 1, "allTargetMultiplier": 0.6, "followUpMultiplier": 1.5, "defenseBreakPercent": 0.10},
+          {"star": 2, "allTargetMultiplier": 0.78, "followUpMultiplier": 1.95, "defenseBreakPercent": 0.10},
+          {"star": 3, "allTargetMultiplier": 0.96, "followUpMultiplier": 2.4, "defenseBreakPercent": 0.10},
+          {"star": 4, "allTargetMultiplier": 1.2, "followUpMultiplier": 3.0, "defenseBreakPercent": 0.10}
+        ],
+        "fixedMechanism": {
+          "pushOrPullChanceEach": 0.50,
+          "displacementGrid": 1,
+          "defenseBreakDurationSeconds": 3
+        }
+      },
+      "passiveSkillDetail": {
+        "name": "锦帆",
+        "description": "攻击+10%；每回合首次攻击必中且伤害+10%；对Boss必中。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "attackBonusPercent": 0.10,
+          "firstAttackPerRoundDamageBonus": 0.10,
+          "firstAttackPerRoundAlwaysHit": true
+        }
+      }
+    },
+    {
+      "heroId": "HS-04",
+      "name": "夏侯渊",
+      "theme": "三国",
+      "heroClass": "刺客",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 560,
+        "attack": 66,
+        "defense": 20
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-04-A",
+      "activeSkill": "神速突袭",
+      "passiveSkillId": "HS-04-P",
+      "passiveSkill": "神速",
+      "skillSummary": "冲锋敌方后排；未接触期受伤50%一次性转移给目标，之后5秒自身受伤100%同步；同步不二次触发；夏侯渊阵亡停止；对Boss简化1.5×攻击+50%转移+5秒100%同步。",
+      "activeSkillDetail": {
+        "name": "神速突袭",
+        "description": "冲锋敌方后排（生命最低/站位最后），冲锋期间可受伤但免疫控制；记录未接触时受伤的50%，接触后一次性转移给目标（按目标防御结算）；随后5秒内自身所受伤害100%同步给目标；同步不二次触发；夏侯渊阵亡则停止；对Boss简化为1.5×攻击+50%转移+5秒100%同步。",
+        "starGrowth": [
+          {"star": 1, "transferPercentBeforeContact": 0.50, "syncPercentAfterContact": 1.00, "syncDurationSeconds": 5, "bossSimplifiedDamageMultiplier": 1.5},
+          {"star": 2, "transferPercentBeforeContact": 0.50, "syncPercentAfterContact": 1.00, "syncDurationSeconds": 5, "bossSimplifiedDamageMultiplier": 1.5},
+          {"star": 3, "transferPercentBeforeContact": 0.50, "syncPercentAfterContact": 1.00, "syncDurationSeconds": 5, "bossSimplifiedDamageMultiplier": 1.5},
+          {"star": 4, "transferPercentBeforeContact": 0.50, "syncPercentAfterContact": 1.00, "syncDurationSeconds": 5, "bossSimplifiedDamageMultiplier": 1.5}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "神速",
+        "description": "击杀后下次技能冷却-25%；攻击+8%；最多叠加2层。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "killCooldownReductionPercent": 0.25,
+          "attackBonusPerStack": 0.08,
+          "maxStacks": 2
+        }
+      }
+    },
+    {
+      "heroId": "HS-05",
+      "name": "红孩儿",
+      "theme": "西游",
+      "heroClass": "法师",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 530,
+        "attack": 62,
+        "defense": 18
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-05-A",
+      "activeSkill": "火尖枪林",
+      "passiveSkillId": "HS-05-P",
+      "passiveSkill": "火环",
+      "skillSummary": "前方直线3格火尖枪：0.5×法术+0.5×物理混合伤害；留下火焰地面3秒每秒0.2×法术；地面不可叠加；对Boss简化混合伤害+火焰地面。",
+      "activeSkillDetail": {
+        "name": "火尖枪林",
+        "damageType": "法术+物理混合",
+        "description": "前方直线3格升起火尖枪，对范围内敌方造成0.5×法术+0.5×物理混合伤害，并留下火焰地面3秒，每秒0.2×法术伤害；地面不可叠加、固定位置；对Boss简化为混合伤害+火焰地面。",
+        "starGrowth": [
+          {"star": 1, "magicMultiplier": 0.5, "physicalMultiplier": 0.5, "groundPerSecondMagicMultiplier": 0.2},
+          {"star": 2, "magicMultiplier": 0.65, "physicalMultiplier": 0.65, "groundPerSecondMagicMultiplier": 0.26},
+          {"star": 3, "magicMultiplier": 0.8, "physicalMultiplier": 0.8, "groundPerSecondMagicMultiplier": 0.32},
+          {"star": 4, "magicMultiplier": 1.0, "physicalMultiplier": 1.0, "groundPerSecondMagicMultiplier": 0.4}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "火环",
+        "description": "每回合1次：敌方进入1格或近战攻击时触发，对周围1格敌方造成0.5×攻击法术伤害并推开2格（可穿单位、边缘停）；目标免控(Boss)则推开无效，红孩儿向远离目标方向倒退1格。",
+        "scalesWithStar": true,
+        "starGrowth": [
+          {"star": 1, "fireRingMagicMultiplier": 0.5, "pushGrid": 2, "selfBackGrid": 1},
+          {"star": 2, "fireRingMagicMultiplier": 0.65, "pushGrid": 2, "selfBackGrid": 1},
+          {"star": 3, "fireRingMagicMultiplier": 0.8, "pushGrid": 2, "selfBackGrid": 1},
+          {"star": 4, "fireRingMagicMultiplier": 1.0, "pushGrid": 2, "selfBackGrid": 1}
+        ],
+        "fixedValues": {
+          "triggerLimitPerRound": 1,
+          "triggerRangeGrid": 1
+        }
+      }
+    },
+    {
+      "heroId": "HS-06",
+      "name": "孙悟空",
+      "theme": "西游",
+      "heroClass": "战士",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 760,
+        "attack": 45,
+        "defense": 34
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-06-A",
+      "activeSkill": "身外身",
+      "passiveSkillId": "HS-06-P",
+      "passiveSkill": "斗战",
+      "skillSummary": "召唤1个分身；80%自身简化分身，20%随机本局其他4英雄之一；继承被复制英雄1★基础50%生命/攻击/防御，不带主动/被动只普攻，持续8秒，不跨回合，最多1个，不计入上阵上限；对Boss正常。",
+      "activeSkillDetail": {
+        "name": "身外身",
+        "description": "召唤1个分身；80%自身简化分身，20%随机本局其他4英雄之一；分身继承被复制英雄1★基础50%生命/攻击/防御，不带主动/被动，只普攻，持续8秒，不跨回合，最多1个，不计入上阵上限；对Boss正常。",
+        "starGrowth": [
+          {"star": 1, "cloneStatPercent": 0.50, "selfCloneChance": 0.80, "otherHeroChance": 0.20, "durationSeconds": 8, "maxCount": 1},
+          {"star": 2, "cloneStatPercent": 0.50, "selfCloneChance": 0.80, "otherHeroChance": 0.20, "durationSeconds": 8, "maxCount": 1},
+          {"star": 3, "cloneStatPercent": 0.50, "selfCloneChance": 0.80, "otherHeroChance": 0.20, "durationSeconds": 8, "maxCount": 1},
+          {"star": 4, "cloneStatPercent": 0.50, "selfCloneChance": 0.80, "otherHeroChance": 0.20, "durationSeconds": 8, "maxCount": 1}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "斗战",
+        "description": "生命低于50%时攻击+20%常驻；击杀回复5%生命，每回合1次。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "lowHpThreshold": 0.5,
+          "lowHpAttackBonus": 0.20,
+          "killHealPercent": 0.05,
+          "killHealPerRoundLimit": 1
+        }
+      }
+    },
+    {
+      "heroId": "HS-07",
+      "name": "观音",
+      "theme": "西游",
+      "heroClass": "辅助",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 690,
+        "attack": 30,
+        "defense": 30
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-07-A",
+      "activeSkill": "甘露净世",
+      "passiveSkillId": "HS-07-P",
+      "passiveSkill": "净世",
+      "skillSummary": "全体友方英雄叠1层甘露：每层攻击+5%、防御+5%，最多3层，持续到本回合结束；释放时若友方有debuff，额外净化1个随机debuff；对Boss增益正常、净化无意义。",
+      "activeSkillDetail": {
+        "name": "甘露净世",
+        "description": "全体友方英雄叠1层“甘露”：每层攻击+5%、防御+5%，最多3层，持续到本回合结束；释放时若友方有debuff，额外净化1个随机debuff；对Boss增益正常、净化无意义。",
+        "starGrowth": [
+          {"star": 1, "attackAndDefensePerStackPercent": 0.05, "maxStacks": 3, "cleanseRandomDebuffs": 1},
+          {"star": 2, "attackAndDefensePerStackPercent": 0.065, "maxStacks": 3, "cleanseRandomDebuffs": 1},
+          {"star": 3, "attackAndDefensePerStackPercent": 0.08, "maxStacks": 3, "cleanseRandomDebuffs": 1},
+          {"star": 4, "attackAndDefensePerStackPercent": 0.10, "maxStacks": 3, "cleanseRandomDebuffs": 1}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "净世",
+        "description": "自身免疫伤害类debuff（不免疫控制）；离观音最近的1个友方英雄每次受debuff有50%几率免除；每回合1次。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "nearestAllyDebuffAvoidChance": 0.50,
+          "triggerLimitPerRound": 1,
+          "immuneDamageDebuff": true,
+          "notImmuneControl": true
+        }
+      }
+    },
+    {
+      "heroId": "HS-08",
+      "name": "白骨精",
+      "theme": "西游",
+      "heroClass": "刺客",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 560,
+        "attack": 66,
+        "defense": 20
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-08-A",
+      "activeSkill": "白骨幻形",
+      "passiveSkillId": "HS-08-P",
+      "passiveSkill": "变化",
+      "skillSummary": "进入伪装瞬移至敌方后排；伪装期间不普攻、双方不主动以她为目标（AOE/持续伤害可命中）；到后排立即对生命最低目标造成1.8×攻击物理伤害+破甲20%持续4秒；释放后伪装解除；对Boss伪装不生效，只结算伤害+破甲。",
+      "activeSkillDetail": {
+        "name": "白骨幻形",
+        "damageType": "物理",
+        "description": "进入伪装，瞬移至敌方后排；伪装期间不普攻、双方不主动以她为目标（AOE/持续伤害可命中）；到后排立即对生命最低目标造成1.8×攻击物理伤害+破甲20%持续4秒；释放后伪装解除；对Boss伪装不生效，只结算伤害+破甲。",
+        "starGrowth": [
+          {"star": 1, "directDamageMultiplier": 1.8, "armorBreakPercent": 0.20, "armorBreakDurationSeconds": 4},
+          {"star": 2, "directDamageMultiplier": 2.34, "armorBreakPercent": 0.20, "armorBreakDurationSeconds": 4},
+          {"star": 3, "directDamageMultiplier": 2.88, "armorBreakPercent": 0.20, "armorBreakDurationSeconds": 4},
+          {"star": 4, "directDamageMultiplier": 3.6, "armorBreakPercent": 0.20, "armorBreakDurationSeconds": 4}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "变化",
+        "description": "伪装期间AOE伤害-25%；破甲目标额外受到5%伤害。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "aoeDamageReductionDuringStealth": 0.25,
+          "armorBrokenTargetExtraDamagePercent": 0.05
+        }
+      }
+    },
+    {
+      "heroId": "HS-09",
+      "name": "莫甘娜",
+      "theme": "西方",
+      "heroClass": "法师",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 530,
+        "attack": 62,
+        "defense": 18
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-09-A",
+      "activeSkill": "暗影召唤",
+      "passiveSkillId": "HS-09-P",
+      "passiveSkill": "暗影共鸣",
+      "skillSummary": "每次召唤1个暗影仆从，最多同时3个，每个继承莫甘娜1★基础35%生命/攻击/防御；持续8秒不跨回合；每个仆从每4秒释放1格暗影领域（敌方防御-15%、攻击-10%持续3秒）；仆从普攻1.0×法术；有仆从时莫甘娜普攻改为治疗最低生命友方英雄/仆从0.5×攻击（受减疗影响）；无仆从时普攻1.0×法术；对Boss侵蚀有效。",
+      "activeSkillDetail": {
+        "name": "暗影召唤",
+        "damageType": "法术",
+        "description": "每次召唤1个暗影仆从，最多同时3个，每个继承莫甘娜1★基础35%生命/攻击/防御；持续8秒不跨回合；每个仆从每4秒释放1格“暗影领域”（敌方防御-15%、攻击-10%持续3秒）；仆从普攻1.0×法术；有仆从时莫甘娜普攻改为治疗生命最低友方英雄/仆从0.5×攻击（受减疗影响）；无仆从时普攻1.0×法术；对Boss侵蚀有效。",
+        "starGrowth": [
+          {"star": 1, "minionStatPercent": 0.35, "healMultiplierWithMinion": 0.5, "domainDefenseDebuffPercent": 0.15, "domainAttackDebuffPercent": 0.10},
+          {"star": 2, "minionStatPercent": 0.35, "healMultiplierWithMinion": 0.65, "domainDefenseDebuffPercent": 0.15, "domainAttackDebuffPercent": 0.10},
+          {"star": 3, "minionStatPercent": 0.35, "healMultiplierWithMinion": 0.8, "domainDefenseDebuffPercent": 0.15, "domainAttackDebuffPercent": 0.10},
+          {"star": 4, "minionStatPercent": 0.35, "healMultiplierWithMinion": 1.0, "domainDefenseDebuffPercent": 0.15, "domainAttackDebuffPercent": 0.10}
+        ],
+        "fixedMechanism": {
+          "maxMinions": 3,
+          "minionDurationSeconds": 8,
+          "domainIntervalSeconds": 4,
+          "domainDurationSeconds": 3,
+          "minionBasicAttackMultiplier": 1.0
+        }
+      },
+      "passiveSkillDetail": {
+        "name": "暗影共鸣",
+        "description": "莫甘娜或仆从击杀敌方单位时，莫甘娜获得护盾=0.5×攻击，持续3秒；每回合1次。",
+        "scalesWithStar": true,
+        "starGrowth": [
+          {"star": 1, "killShieldMultiplier": 0.5, "shieldDurationSeconds": 3},
+          {"star": 2, "killShieldMultiplier": 0.65, "shieldDurationSeconds": 3},
+          {"star": 3, "killShieldMultiplier": 0.8, "shieldDurationSeconds": 3},
+          {"star": 4, "killShieldMultiplier": 1.0, "shieldDurationSeconds": 3}
+        ],
+        "fixedValues": {
+          "triggerLimitPerRound": 1
+        }
+      }
+    },
+    {
+      "heroId": "HS-10",
+      "name": "炽天使",
+      "theme": "西方",
+      "heroClass": "辅助",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 690,
+        "attack": 30,
+        "defense": 30
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-10-A",
+      "activeSkill": "圣光治愈",
+      "passiveSkillId": "HS-10-P",
+      "passiveSkill": "圣光诡计",
+      "skillSummary": "满能量释放，治疗当前生命最低的友方英雄（不含小兵/召唤物），恢复1.5×攻击生命；对Boss正常治疗。",
+      "activeSkillDetail": {
+        "name": "圣光治愈",
+        "description": "满能量释放，治疗当前生命最低的友方英雄（不含小兵/召唤物），恢复1.5×攻击生命；对Boss正常治疗；星级系数1★1.0/2★1.3/3★1.6/4★2.0。",
+        "starGrowth": [
+          {"star": 1, "healMultiplier": 1.5},
+          {"star": 2, "healMultiplier": 1.95},
+          {"star": 3, "healMultiplier": 2.4},
+          {"star": 4, "healMultiplier": 3.0}
+        ]
+      },
+      "passiveSkillDetail": {
+        "name": "圣光诡计",
+        "description": "触发型被动：友方英雄（含自己，不含小兵/召唤物）生命≤10%时补满生命，获得15秒“狡诈”；15秒后直接死亡（无视护盾、不可治疗挽救）；不跨回合，回合结束未到15秒则清除状态、不结算死亡；每回合1次。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "triggerHpThreshold": 0.10,
+          "delayedDeathSeconds": 15,
+          "triggerLimitPerRound": 1,
+          "healToFullOnTrigger": true,
+          "excludeMinionsAndSummons": true,
+          "ignoresShieldOnDelayedDeath": true
+        }
+      }
+    },
+    {
+      "heroId": "HS-11",
+      "name": "艾琳",
+      "theme": "西方",
+      "heroClass": "射手",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 570,
+        "attack": 58,
+        "defense": 22
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-11-A",
+      "activeSkill": "穿云三矢",
+      "passiveSkillId": "HS-11-P",
+      "passiveSkill": "陷阱",
+      "skillSummary": "向前/左/右各射1支穿透箭，直线3格，线上敌方各0.8×攻击物理伤害、不衰减；同一目标多线命中只结算1次；眩晕目标+0.3×；唯一目标(Boss)改为1.5×；对Boss不眩晕。",
+      "activeSkillDetail": {
+        "name": "穿云三矢",
+        "damageType": "物理",
+        "description": "向前/左/右各射1支穿透箭，直线3格，线上敌方各0.8×攻击物理伤害、不衰减；同一目标多线命中只结算1次；眩晕目标+0.3×；唯一目标(Boss)改为1.5×；对Boss不眩晕。",
+        "starGrowth": [
+          {"star": 1, "lineDamageMultiplier": 0.8, "singleTargetBossMultiplier": 1.5, "stunnedTargetBonusMultiplier": 0.3},
+          {"star": 2, "lineDamageMultiplier": 1.04, "singleTargetBossMultiplier": 1.95, "stunnedTargetBonusMultiplier": 0.39},
+          {"star": 3, "lineDamageMultiplier": 1.28, "singleTargetBossMultiplier": 2.4, "stunnedTargetBonusMultiplier": 0.48},
+          {"star": 4, "lineDamageMultiplier": 1.6, "singleTargetBossMultiplier": 3.0, "stunnedTargetBonusMultiplier": 0.6}
+        ],
+        "fixedMechanism": {
+          "lineLengthGrid": 3,
+          "multiLineHitSettleOnce": true,
+          "noDiminishing": true
+        }
+      },
+      "passiveSkillDetail": {
+        "name": "陷阱",
+        "description": "开局棋盘空位随机生成3个陷阱；敌方踩中眩晕1秒、陷阱消失；每回合最多3次；不跨回合，回合结束清除、下回合重生成；Boss踩中不眩晕、陷阱消失。",
+        "scalesWithStar": false,
+        "fixedValues": {
+          "initialTrapCount": 3,
+          "stunSeconds": 1,
+          "maxTriggersPerRound": 3,
+          "clearAtRoundEnd": true,
+          "regenerateNextRound": true,
+          "bossNotStunned": true
+        }
+      }
+    },
+    {
+      "heroId": "HS-12",
+      "name": "罗兰",
+      "theme": "西方",
+      "heroClass": "坦克",
+      "star": 1,
+      "quality": 1.0,
+      "energyMax": 100,
+      "baseStats1Star": {
+        "hp": 950,
+        "attack": 30,
+        "defense": 46
+      },
+      "individualStatAdjustmentStatus": "职业锚点，个体微调[待B配置定稿]",
+      "activeSkillId": "HS-12-A",
+      "activeSkill": "裂盾斩",
+      "passiveSkillId": "HS-12-P",
+      "passiveSkill": "圣盾",
+      "skillSummary": "对敌方前排2目标造成0.5×攻击物理伤害，60%几率施加“伤口”：攻击-15%、防御-15%，持续4秒；自身获得护盾=1.0×攻击，持续4秒；伤口不可叠加、对Boss有效；星级提升几率至65/70/75%，比例固定15%。",
+      "activeSkillDetail": {
+        "name": "裂盾斩",
+        "damageType": "物理",
+        "description": "对敌方前排2目标造成0.5×攻击物理伤害，60%几率施加“伤口”：攻击-15%、防御-15%，持续4秒；自身获得护盾=1.0×攻击，持续4秒；伤口不可叠加、对Boss有效；星级提升几率至65/70/75%，比例固定15%。",
+        "starGrowth": [
+          {"star": 1, "damageMultiplier": 0.5, "selfShieldMultiplier": 1.0, "woundChance": 0.60, "woundAttackPercent": 0.15, "woundDefensePercent": 0.15},
+          {"star": 2, "damageMultiplier": 0.65, "selfShieldMultiplier": 1.3, "woundChance": 0.65, "woundAttackPercent": 0.15, "woundDefensePercent": 0.15},
+          {"star": 3, "damageMultiplier": 0.8, "selfShieldMultiplier": 1.6, "woundChance": 0.70, "woundAttackPercent": 0.15, "woundDefensePercent": 0.15},
+          {"star": 4, "damageMultiplier": 1.0, "selfShieldMultiplier": 2.0, "woundChance": 0.75, "woundAttackPercent": 0.15, "woundDefensePercent": 0.15}
+        ],
+        "fixedMechanism": {
+          "targetCountFrontRow": 2,
+          "woundDurationSeconds": 4,
+          "woundStackable": false,
+          "woundEffectiveOnBoss": true,
+          "shieldDurationSeconds": 4
+        }
+      },
+      "passiveSkillDetail": {
+        "name": "圣盾",
+        "description": "开场获得1.0×攻击护盾；罗兰施加的伤口目标对罗兰伤害-10%，与主动护盾叠加。",
+        "scalesWithStar": true,
+        "starGrowth": [
+          {"star": 1, "openingShieldMultiplier": 1.0},
+          {"star": 2, "openingShieldMultiplier": 1.3},
+          {"star": 3, "openingShieldMultiplier": 1.6},
+          {"star": 4, "openingShieldMultiplier": 2.0}
+        ],
+        "fixedValues": {
+          "woundTargetDamageToRolandReduction": 0.10,
+          "stacksWithActiveShield": true
+        }
+      }
+    }
+  ]
+}

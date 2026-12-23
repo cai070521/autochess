@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.autochess.autochessclient.ui.MainController"
+            prefWidth="540" prefHeight="960">
+
+    <top>
+        <HBox styleClass="asset-bar" spacing="24" alignment="CENTER_LEFT">
+            <Label fx:id="playerNameLabel"/>
+            <Label text="金币："/>
+            <Label fx:id="goldLabel"/>
+            <Label text="等级："/>
+            <Label fx:id="levelLabel"/>
+            <Label text="宝石："/>
+            <Label fx:id="gemsLabel"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="16" styleClass="placeholder-box">
+            <Label text="主界面（D1 骨架）" styleClass="page-title"/>
+            <Label text="选择要进入的功能占位页" styleClass="sub-title"/>
+
+            <TilePane prefColumns="2" hgap="12" vgap="12" alignment="CENTER">
+                <Button text="选池" onAction="#goPool"/>
+                <Button text="商店/准备" onAction="#goShop"/>
+                <Button text="战斗" onAction="#goBattle"/>
+                <Button text="结算" onAction="#goResult"/>
+                <Button text="局外" onAction="#goMeta"/>
+                <Button text="PVE" onAction="#goPve"/>
+                <Button text="PVP" onAction="#goPvp"/>
+                <Button text="排行榜" onAction="#goLeaderboard"/>
+                <Button text="设置" onAction="#goSettings"/>
+            </TilePane>
+
+            <Button text="退出到登录" onAction="#logout"/>
+        </VBox>
+    </center>
+
+</BorderPane>

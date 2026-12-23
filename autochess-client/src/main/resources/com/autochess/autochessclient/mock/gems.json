@@ -1,0 +1,260 @@
+{
+  "configVersion": "0.0.3",
+  "schemaVersion": "0.0.3",
+  "sourceDocs": [
+    "战力数值 (2).md"
+  ],
+  "globalRules": {
+    "gemCount": 7,
+    "tierCount": 3,
+    "carryRule": "永久携带、每局只生效1颗、不消耗、不占棋盘位、不参与战斗单位计数",
+    "carryScope": "带入后全局生效，不是指定单个单位",
+    "craftRule": "局外合成，3合1同种宝石合成，不支持跨种合成；消耗不可逆",
+    "craftConsumption": {
+      "tier1": "—",
+      "tier2": "3颗1阶",
+      "tier3": "3颗2阶（=9颗1阶等效）"
+    },
+    "percentageBaseRule": "G3/G4/G5的“攻击+X%”按局内当前攻击计算（含局外等级、局内星级、其他宝石加成后的最终攻击），不按1★基础攻击算",
+    "spellPowerRule": "本作无独立法强，G3/G4/G5统一写“攻击+X%”",
+    "bossEffective": true,
+    "notChangeRule": "不改变小兵皮肤外观、不改变主题共鸣判定、不改变商店保底计数（G5 3阶额外+1张该主题小兵为额外刷新位，不计入保底）",
+    "acquisition": [
+      {"channel": "宝石抽卡", "cost": "120局外金币/抽", "output": "随机1阶宝石", "limit": "不限"},
+      {"channel": "宝石抽卡保底", "rule": "30抽保底随机1阶宝石", "limit": "每30抽"},
+      {"channel": "重复宝石转化", "output": "通用宝石碎片×10/次", "limit": "每次重复"},
+      {"channel": "通用宝石碎片兑换", "rule": "30碎片=指定1颗1阶宝石", "limit": "不限；碎片不参与合成替代"},
+      {"channel": "每日抽卡任务", "output": "通用宝石碎片×1", "limit": "每日1次"},
+      {"channel": "周常3次抽卡", "output": "通用宝石碎片×1", "limit": "每周1次"},
+      {"channel": "PVE每次通关/扫荡", "output": "2/4/5层每次通用宝石碎片×1；1/3层0", "limit": "每日5次内"},
+      {"channel": "PVE首通一次性", "output": "1层5碎片；2层8碎片；3层随机1阶宝石×1；4层随机1阶宝石×1+10碎片；5层随机1阶宝石×1+15碎片", "limit": "每层一次"}
+    ],
+    "avgDailyReference": "每日抽卡任务1 + PVE5次5层5 + 周常分摊0.14 ≈ 6.1通用碎片/天，另加重复宝石"
+  },
+  "gems": [
+    {
+      "gemId": "G1",
+      "name": "铸币之石",
+      "series": "经济·刷新",
+      "coreEffect": "刷新节流",
+      "tiers": [
+        {
+          "tier": 1,
+          "effectSummary": "每回合首次刷新半价（1→0.5）",
+          "structured": {
+            "halfPriceRefreshCountPerRound": 1
+          }
+        },
+        {
+          "tier": 2,
+          "effectSummary": "每回合前两次刷新半价",
+          "structured": {
+            "halfPriceRefreshCountPerRound": 2
+          }
+        },
+        {
+          "tier": 3,
+          "effectSummary": "每回合前两次刷新免费，第三次半价",
+          "structured": {
+            "freeRefreshCountPerRound": 2,
+            "thirdRefreshHalfPrice": true
+          }
+        }
+      ]
+    },
+    {
+      "gemId": "G2",
+      "name": "败者之石",
+      "series": "经济·战败",
+      "coreEffect": "战败容错",
+      "tiers": [
+        {
+          "tier": 1,
+          "effectSummary": "战败奖励+1（战败变+2）",
+          "structured": {
+            "lossBonus": 2
+          }
+        },
+        {
+          "tier": 2,
+          "effectSummary": "战败奖励+2（战败变+3）",
+          "structured": {
+            "lossBonus": 3
+          }
+        },
+        {
+          "tier": 3,
+          "effectSummary": "战败+2，且战败后下回合基础收入+1",
+          "structured": {
+            "lossBonus": 3,
+            "nextRoundBaseIncomeBonus": 1
+          }
+        }
+      ]
+    },
+    {
+      "gemId": "G3",
+      "name": "锋锐之石",
+      "series": "战力·通用",
+      "coreEffect": "全体输出",
+      "tiers": [
+        {
+          "tier": 1,
+          "effectSummary": "全体攻击+6%",
+          "structured": {
+            "allAttackPercent": 0.06
+          }
+        },
+        {
+          "tier": 2,
+          "effectSummary": "全体攻击+10%",
+          "structured": {
+            "allAttackPercent": 0.10
+          }
+        },
+        {
+          "tier": 3,
+          "effectSummary": "全体攻击+15%",
+          "structured": {
+            "allAttackPercent": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "gemId": "G4",
+      "name": "类型之石",
+      "series": "战力·羁绊",
+      "coreEffect": "强化已激活小兵羁绊",
+      "conditionNote": "“已激活羁绊”指上阵2个同类型小兵激活的对应类型羁绊；未激活时G4不生效，但宝石仍可携带。",
+      "tiers": [
+        {
+          "tier": 1,
+          "effectSummary": "已激活羁绊对应类型单位攻击+8%",
+          "structured": {
+            "activatedSynergyTypeAttackPercent": 0.08
+          }
+        },
+        {
+          "tier": 2,
+          "effectSummary": "+14%，且该类型单位击杀回复5%最大生命",
+          "structured": {
+            "activatedSynergyTypeAttackPercent": 0.14,
+            "killHealMaxHpPercent": 0.05
+          }
+        },
+        {
+          "tier": 3,
+          "effectSummary": "+20%，且该类型单位首次致命伤害保留1点生命（每单位每局一次）",
+          "structured": {
+            "activatedSynergyTypeAttackPercent": 0.20,
+            "firstLethalDamageSurviveHp": 1,
+            "oncePerUnitPerMatch": true
+          }
+        }
+      ]
+    },
+    {
+      "gemId": "G5",
+      "name": "主题之石",
+      "series": "战力·主题",
+      "coreEffect": "押注主题共鸣",
+      "branchNote": "主题共鸣未触发时，G5退化为“全体英雄+X%”，小兵不吃；触发时英雄与小兵都吃。",
+      "tiers": [
+        {
+          "tier": 1,
+          "effectSummary": "共鸣触发：该主题英雄与小兵攻击+8%；未触发：全体英雄+4%",
+          "structured": {
+            "resonanceTriggeredThemeAttackPercent": 0.08,
+            "resonanceUntriggeredAllHeroAttackPercent": 0.04
+          }
+        },
+        {
+          "tier": 2,
+          "effectSummary": "触发+13%；未触发+7%",
+          "structured": {
+            "resonanceTriggeredThemeAttackPercent": 0.13,
+            "resonanceUntriggeredAllHeroAttackPercent": 0.07
+          }
+        },
+        {
+          "tier": 3,
+          "effectSummary": "触发+18%；未触发+10%，且共鸣触发时商店额外+1张该主题小兵",
+          "structured": {
+            "resonanceTriggeredThemeAttackPercent": 0.18,
+            "resonanceUntriggeredAllHeroAttackPercent": 0.10,
+            "extraThemeMinionShopSlotWhenTriggered": 1,
+            "extraSlotExcludedFromPityCount": true
+          }
+        }
+      ]
+    },
+    {
+      "gemId": "G6",
+      "name": "洞察之石",
+      "series": "功能·战术",
+      "coreEffect": "改善战术技能选择",
+      "tiers": [
+        {
+          "tier": 1,
+          "effectSummary": "战术技能五选一变为六选一",
+          "structured": {
+            "tacticalChoiceCount": 6,
+            "rerollOnce": false
+          }
+        },
+        {
+          "tier": 2,
+          "effectSummary": "变为七选一",
+          "structured": {
+            "tacticalChoiceCount": 7,
+            "rerollOnce": false
+          }
+        },
+        {
+          "tier": 3,
+          "effectSummary": "七选一，且可重选一次（弃当前5个重新随机5个，仅一次）",
+          "structured": {
+            "tacticalChoiceCount": 7,
+            "rerollOnce": true,
+            "rerollDiscardCount": 5,
+            "rerollDrawCount": 5,
+            "rerollMaxTimes": 1
+          }
+        }
+      ]
+    },
+    {
+      "gemId": "G7",
+      "name": "星辉之石",
+      "series": "功能·升星",
+      "coreEffect": "降低升4星门槛",
+      "alignmentRequired": true,
+      "alignmentNote": "G7存在三处口径：①《战力数值》总览表写“升4星所需同类型5星小兵从2个降为1个”；②《战力数值》关键口径写路线B“1个5★同类型小兵+1个同名同星英雄”，1阶把5★小兵消耗从1个降为0个；③《团队分工手册》写“1阶需1个同职业5★并消耗，2阶保留，3阶任意同类型且不消耗”。D1晚由B/产品统一，A不擅自选边。",
+      "tiers": [
+        {
+          "tier": 1,
+          "overviewTableRule": "升4星所需同类型5星小兵从2个降为1个",
+          "keyCaliberRule": "只作用于路线B的4★升星：1个5★同类型小兵+1个同名同星英雄，把5★小兵消耗从1个降为0个（即1个3★英雄直接升4★）",
+          "manualCaliberRule": "1阶需1个同职业5★并消耗",
+          "effectSummary": "降低路线B升4星所需5★小兵门槛；具体口径[待D1评审统一]"
+        },
+        {
+          "tier": 2,
+          "overviewTableRule": "降为1个，且该5星小兵替代后不消耗、仍保留",
+          "keyCaliberRule": "在1阶基础上该5★小兵替代后不消耗、仍保留",
+          "manualCaliberRule": "2阶保留",
+          "effectSummary": "替代后不消耗、仍保留；具体口径[待D1评审统一]"
+        },
+        {
+          "tier": 3,
+          "overviewTableRule": "降为1个，且任意同类型5星小兵均可替代，不再要求同主题",
+          "keyCaliberRule": "在2阶基础上任意同类型5★小兵均可替代",
+          "manualCaliberRule": "3阶任意同类型且不消耗",
+          "effectSummary": "任意同类型5★小兵可替代且不消耗；具体口径[待D1评审统一]"
+        }
+      ],
+      "nonEffectNote": "G7不影响路线A“2个3★英雄”升4★。"
+    }
+  ]
+}

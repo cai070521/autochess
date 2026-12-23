@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.autochess.autochessclient.ui.LoginController"
+            prefWidth="540" prefHeight="960">
+
+    <center>
+        <VBox alignment="CENTER" spacing="16">
+            <Label text="自走棋移动端 MVP" styleClass="page-title"/>
+            <Label text="D1 登录占位页（Mock 登录）" styleClass="sub-title"/>
+
+            <TextField fx:id="usernameField"
+                       promptText="账号"
+                       maxWidth="260"/>
+
+            <PasswordField fx:id="passwordField"
+                           promptText="密码"
+                           maxWidth="260"/>
+
+            <Button text="登录"
+                    onAction="#onLogin"
+                    defaultButton="true"/>
+
+            <Label fx:id="errorLabel"
+                   styleClass="error-label"/>
+        </VBox>
+    </center>
+
+</BorderPane>

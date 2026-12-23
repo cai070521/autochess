@@ -1,0 +1,263 @@
+{
+  "configVersion": "0.0.3",
+  "schemaVersion": "0.0.3",
+  "sourceDocs": [
+    "战力数值 (2).md"
+  ],
+  "globalRules": {
+    "noEnergy": true,
+    "hasActiveSkill": false,
+    "skillTriggerType": "触发型被动（按CD或触发条件生效）",
+    "qualityMultiplier": 1.0,
+    "outOfMatchLevel": {
+      "min": 1,
+      "max": 3,
+      "perLevelBonus": 0.05,
+      "maxBonus": 0.10,
+      "formula": "1★基础值 × (1 + 0.05 × (等级-1))"
+    },
+    "starAttributeMultipliers": {
+      "1": 1.0,
+      "2": 1.45,
+      "3": 2.10,
+      "4": 3.05,
+      "5": 4.42
+    },
+    "starCooldownMultipliers": {
+      "1": 1.0,
+      "2": 0.92,
+      "3": 0.85,
+      "4": 0.78,
+      "5": 0.72
+    },
+    "cooldownFloorSeconds": 4,
+    "starSkillEffectMultipliers": {
+      "1": 1.0,
+      "2": 1.25,
+      "3": 1.55,
+      "4": 1.90,
+      "5": 2.30
+    },
+    "finalAttributeFormula": "最终属性 = 1★基础值 × 局外等级倍率 × 局内星级倍率",
+    "skillEffectNote": "1★触发效果为文档基准示例；2★～5★技能效果按starSkillEffectMultipliers放大，具体以B配置为准。",
+    "fullSixCategoriesEquivalentNote": "六类全满168等效（手册口径）"
+  },
+  "minions": [
+    {
+      "minionId": "MN-01",
+      "category": "坦克",
+      "noEnergy": true,
+      "minCooldown": 4,
+      "baseStats1Star": {
+        "hp": 280,
+        "attack": 11,
+        "defense": 13
+      },
+      "skillBaseScore": 15,
+      "passiveSkill": {
+        "name": "护盾/减伤",
+        "triggerType": "触发型被动",
+        "baseCooldownSeconds": 10,
+        "baseEffectDescription1Star": "获得护盾 = 自身生命 × 8%，持续4秒",
+        "baseEffect1Star": {
+          "shieldMaxHpPercent": 0.08,
+          "durationSeconds": 4
+        },
+        "cooldownSecondsByStar": {
+          "1": 10.0,
+          "2": 9.2,
+          "3": 8.5,
+          "4": 7.8,
+          "5": 7.2
+        },
+        "effectMultiplierByStar": {
+          "1": 1.0,
+          "2": 1.25,
+          "3": 1.55,
+          "4": 1.90,
+          "5": 2.30
+        }
+      }
+    },
+    {
+      "minionId": "MN-02",
+      "category": "战士",
+      "noEnergy": true,
+      "minCooldown": 4,
+      "baseStats1Star": {
+        "hp": 250,
+        "attack": 14,
+        "defense": 9
+      },
+      "skillBaseScore": 15,
+      "passiveSkill": {
+        "name": "单体/小范围伤害",
+        "triggerType": "触发型被动",
+        "baseCooldownSeconds": 8,
+        "baseEffectDescription1Star": "对当前目标造成攻击 × 1.2 伤害",
+        "baseEffect1Star": {
+          "attackMultiplier": 1.2,
+          "targetType": "当前目标"
+        },
+        "cooldownSecondsByStar": {
+          "1": 8.0,
+          "2": 7.4,
+          "3": 6.8,
+          "4": 6.2,
+          "5": 5.8
+        },
+        "effectMultiplierByStar": {
+          "1": 1.0,
+          "2": 1.25,
+          "3": 1.55,
+          "4": 1.90,
+          "5": 2.30
+        }
+      }
+    },
+    {
+      "minionId": "MN-03",
+      "category": "射手",
+      "noEnergy": true,
+      "minCooldown": 4,
+      "baseStats1Star": {
+        "hp": 190,
+        "attack": 19,
+        "defense": 6
+      },
+      "skillBaseScore": 18,
+      "passiveSkill": {
+        "name": "单体爆发",
+        "triggerType": "触发型被动",
+        "baseCooldownSeconds": 7,
+        "baseEffectDescription1Star": "对当前目标造成攻击 × 1.5 伤害",
+        "baseEffect1Star": {
+          "attackMultiplier": 1.5,
+          "targetType": "当前目标"
+        },
+        "cooldownSecondsByStar": {
+          "1": 7.0,
+          "2": 6.4,
+          "3": 6.0,
+          "4": 5.5,
+          "5": 5.0
+        },
+        "effectMultiplierByStar": {
+          "1": 1.0,
+          "2": 1.25,
+          "3": 1.55,
+          "4": 1.90,
+          "5": 2.30
+        }
+      }
+    },
+    {
+      "minionId": "MN-04",
+      "category": "法师",
+      "noEnergy": true,
+      "minCooldown": 4,
+      "baseStats1Star": {
+        "hp": 180,
+        "attack": 21,
+        "defense": 5
+      },
+      "skillBaseScore": 18,
+      "passiveSkill": {
+        "name": "小范围伤害",
+        "triggerType": "触发型被动",
+        "baseCooldownSeconds": 9,
+        "baseEffectDescription1Star": "对2目标造成攻击 × 1.0 伤害",
+        "baseEffect1Star": {
+          "attackMultiplier": 1.0,
+          "targetCount": 2
+        },
+        "cooldownSecondsByStar": {
+          "1": 9.0,
+          "2": 8.3,
+          "3": 7.7,
+          "4": 7.0,
+          "5": 6.5
+        },
+        "effectMultiplierByStar": {
+          "1": 1.0,
+          "2": 1.25,
+          "3": 1.55,
+          "4": 1.90,
+          "5": 2.30
+        }
+      }
+    },
+    {
+      "minionId": "MN-05",
+      "category": "辅助",
+      "noEnergy": true,
+      "minCooldown": 4,
+      "baseStats1Star": {
+        "hp": 215,
+        "attack": 10,
+        "defense": 7
+      },
+      "skillBaseScore": 16,
+      "passiveSkill": {
+        "name": "单体治疗",
+        "triggerType": "触发型被动",
+        "baseCooldownSeconds": 9,
+        "baseEffectDescription1Star": "治疗最低生命友方，恢复攻击 × 1.2 生命",
+        "baseEffect1Star": {
+          "healAttackMultiplier": 1.2,
+          "targetType": "最低生命友方"
+        },
+        "cooldownSecondsByStar": {
+          "1": 9.0,
+          "2": 8.3,
+          "3": 7.7,
+          "4": 7.0,
+          "5": 6.5
+        },
+        "effectMultiplierByStar": {
+          "1": 1.0,
+          "2": 1.25,
+          "3": 1.55,
+          "4": 1.90,
+          "5": 2.30
+        }
+      }
+    },
+    {
+      "minionId": "MN-06",
+      "category": "刺客",
+      "noEnergy": true,
+      "minCooldown": 4,
+      "baseStats1Star": {
+        "hp": 185,
+        "attack": 22,
+        "defense": 6
+      },
+      "skillBaseScore": 18,
+      "passiveSkill": {
+        "name": "单体爆发",
+        "triggerType": "触发型被动",
+        "baseCooldownSeconds": 7,
+        "baseEffectDescription1Star": "对当前目标造成攻击 × 1.6 伤害",
+        "baseEffect1Star": {
+          "attackMultiplier": 1.6,
+          "targetType": "当前目标"
+        },
+        "cooldownSecondsByStar": {
+          "1": 7.0,
+          "2": 6.4,
+          "3": 6.0,
+          "4": 5.5,
+          "5": 5.0
+        },
+        "effectMultiplierByStar": {
+          "1": 1.0,
+          "2": 1.25,
+          "3": 1.55,
+          "4": 1.90,
+          "5": 2.30
+        }
+      }
+    }
+  ]
+}
