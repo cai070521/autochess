@@ -1,5 +1,6 @@
 package com.autochess.server.web;
 
+import com.autochess.server.service.SnapshotService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -13,9 +14,11 @@ import java.util.Map;
 public class SnapshotController {
 
     private final JdbcTemplate jdbc;
+    private final SnapshotService snapshotService;
 
-    public SnapshotController(JdbcTemplate jdbc) {
+    public SnapshotController(JdbcTemplate jdbc, SnapshotService snapshotService) {
         this.jdbc = jdbc;
+        this.snapshotService = snapshotService;
     }
 
     public record UploadSnapshotReq(long matchId, int round, String hash, String prevHash, String payload) {}
@@ -29,12 +32,6 @@ public class SnapshotController {
         long accountId = Long.parseLong(
                 SecurityContextHolder.getContext().getAuthentication().getName());
 
-        var matches = jdbc.queryForList(
-                "SELECT id, config_version FROM match WHERE id = ? AND account_id = ?",
-                matchId, accountId);
-        if (matches.isEmpty()) {
-            throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, "对局不存在或无权访问");
-        }
         if (req.round() < 1) {
             throw new ApiException(HttpStatus.BAD_REQUEST, ErrorCode.BAD_REQUEST, "round 必须 >= 1");
         }
@@ -43,24 +40,23 @@ public class SnapshotController {
         }
 
         try {
-            long snapshotId = jdbc.queryForObject(
-                    "INSERT INTO snapshot(match_id, round, payload, hash, prev_hash, config_version) " +
-                            "VALUES (?, ?, ?::jsonb, ?, ?, ?) RETURNING id",
-                    Long.class,
-                    matchId, req.round(), req.payload(), req.hash(), req.prevHash(),
-                    matches.get(0).get("config_version"));
+            var result = snapshotService.upload(
+                    accountId, matchId, req.round(), req.payload(),
+                    req.hash(), req.prevHash(), rid);
+
+            if (!result.accepted()) {
+                throw new ApiException(HttpStatus.CONFLICT, ErrorCode.CONFLICT,
+                        "快照校验失败: " + result.reason());
+            }
+
             return ApiEnvelope.ok(Map.of(
-                    "snapshotId", snapshotId,
+                    "snapshotId", result.snapshotId(),
                     "matchId", matchId,
                     "round", req.round(),
-                    "hash", req.hash()
+                    "hash", result.hash()
             ), rid);
-        } catch (org.springframework.dao.DuplicateKeyException e) {
-            throw new ApiException(HttpStatus.CONFLICT, ErrorCode.CONFLICT,
-                    "该 match/round 快照已存在");
-        } catch (org.springframework.dao.DataIntegrityViolationException e) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, ErrorCode.BAD_REQUEST,
-                    "快照数据违反约束");
+        } catch (IllegalArgumentException e) {
+            throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, e.getMessage());
         }
     }
 
