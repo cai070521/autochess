@@ -16,3 +16,16 @@
 - [√] 可按 match/round 查快照（200 返回 payload/hash/config_version）
 - [√] 快照 round>=1、hash 非空负向约束被 DB 拒绝
 - [√] EXPLAIN：snapshot 走 idx_snapshot_match_round；match 走 idx_match_account_created
+- [√] PVE 失败不扣次数（LOSE deducted:false）
+- [√] PVE 通关扣次+发奖同事务（WIN firstClear gold+100 materials+10）
+- [√] PVE 扫荡扣次发奖（SWEEP gold+20 materials+2，sweep_count=5）
+- [√] 同 Idempotency-Key 重复提交不重复发奖
+- [√] 每日总 5 次上限，第 6 次 409
+- [√] 对账：pve_reward_log gold_reward=200/material_reward=20 与资产/attempt 一致，无负数
+- - [√] 校验失败不计分不结算并写日志（matchId=1 返回 409）
+- [√] 排行榜按积分排序（S1 points desc）
+- [√] PVP 积分更新原子 + 流水 pvp_points_log
+- [√] 人机来源 BOT 权重 0.5（delta=12）
+- [√] 同 Idempotency-Key 不双计分
+- [√] 日志 30 天保留策略：old_logs=0 查询可审计
+- [√] 排行/日志查询走索引（idx_leaderboard_season_points / idx_validation_match_round_created）
