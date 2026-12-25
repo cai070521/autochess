@@ -35,3 +35,8 @@
 - [√] 日志脱敏：无 token 列、validation_log 无 password/bearer
 - [√] 最小权限：autochess 非 superuser，postgres 为 superuser
 - [√] 配置版本可查（v0.0.4-D1 / Flyway 到 v7）
+- [√] D8 压测初测：100 次 GET /assets/me，avg 25.9ms，p95 30ms，失败 0
+- [√] 备份恢复演练：autochess_backup.dump → autochess_restore 数据一致
+- [√] 干净库迁移重放：autochess_fresh V1~V7 成功并启动
+- [√] 幂等回归：同 Idempotency-Key 不重复扣/加
+- [√] 日志脱敏/最小权限审计通过
