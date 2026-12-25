@@ -29,3 +29,9 @@
 - [√] 同 Idempotency-Key 不双计分
 - [√] 日志 30 天保留策略：old_logs=0 查询可审计
 - [√] 排行/日志查询走索引（idx_leaderboard_season_points / idx_validation_match_round_created）
+- [√] 全量逻辑备份并恢复到干净库 autochess_restore，关键数据一致
+- [√] 空库 autochess_fresh 迁移重放 V1~V7 成功并启动
+- [√] 重复请求回归：同 Idempotency-Key 不重复加（gold 1205→1206 只加一次）
+- [√] 日志脱敏：无 token 列、validation_log 无 password/bearer
+- [√] 最小权限：autochess 非 superuser，postgres 为 superuser
+- [√] 配置版本可查（v0.0.4-D1 / Flyway 到 v7）
